@@ -60,7 +60,7 @@ async function main() {
     throw new Error("Run scripts/seed-test-accounts.ts first.");
   }
 
-  // 1. One IP over the seeded threshold (13 failures in 10 minutes).
+  // 1. Two IPs over the seeded threshold (13 failures in 10 minutes).
   for (let i = 0; i < 15; i++) {
     await event({
       type: "LOGIN_FAILED",
@@ -69,6 +69,16 @@ async function main() {
       ip: TEST_NET[0],
       details: { reason: "wrong_password" },
       minutesAgo: 30 - i
+    });
+  }
+  for (let i = 0; i < 14; i++) {
+    await event({
+      type: "LOGIN_FAILED",
+      email: `+spray${i}@example.com`,
+      usernameTyped: `spray${i}`,
+      ip: TEST_NET[1],
+      details: { reason: "wrong_password" },
+      minutesAgo: 60 - i
     });
   }
 
@@ -87,7 +97,8 @@ async function main() {
     }
   }
 
-  // 3. OTP guessing: six wrong codes inside ten minutes.
+  // 3. OTP guessing: six wrong codes inside ten minutes. Keep them inside the
+  // monitor's 10-minute window even if it runs a few minutes after seeding.
   for (let i = 0; i < 6; i++) {
     await event({
       type: "OTP_FAILED",
@@ -96,7 +107,7 @@ async function main() {
       userId: hand2372,
       ip: TEST_NET[2],
       details: { purpose: "login" },
-      minutesAgo: 12 - i
+      minutesAgo: 6 - i
     });
   }
 
