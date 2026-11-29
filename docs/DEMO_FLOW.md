@@ -289,19 +289,19 @@ Say one line per check:
 
 **Proves:** F8, F9, S10, S11; handout sections 13–14.
 
-1. Sign out, then log in as the admin (`tahananadmin` / `Admin#24100315`) with OTP — the admin uses the same log-in with OTP, but is created directly in the database.
-2. Open **More → Security monitoring** (admin-only tile).
+1. Open `http://127.0.0.1:8080/admin` and log in as the admin (`tahananadmin` / `Admin#24100315`) with OTP — the admin uses the same log-in with OTP, but is created directly in the database.
+2. The console opens on **Security monitoring**. The tenant app no longer contains this screen.
 3. Show, in order:
    - the seven summary cards: log-ins today, failed today, locked now, IPs blocked now, OTPs sent, OTP failed, alerts sent
    - the **failed log-ins per hour** chart for the last 24 hours
    - the **top five IP addresses** and whether each is blocked
    - the **monitoring flags** written by the script
    - the latest **50 events** with the date, event, username and IP filters
-4. Point at what is *missing*: no edit, no delete, no clear-log button.
+4. Point at what is *missing from the log*: no edit, no delete, no clear-log button. The console's separate user actions are each written to `admin_audit`.
 5. Point at the `<script>alert(1)</script>` username from the attack pack. It appears as text. No alert. **Proves P2 / S6.**
 6. Leave the dashboard open and note the refresh: every 60 seconds, through a JSON endpoint that checks the admin session, and the refresh itself is not logged as a new view.
-7. Sign in as a normal user and open the same dashboard. It says **“Access denied”** and writes `ADMIN_ACCESS_DENIED`.
-8. With the dashboard signed out, call the JSON endpoint:
+7. Sign in at `/admin` as a normal user. The page refuses the account with **“This account is not an administrator.”**; calling the API directly returns **“Access denied.”** and writes `ADMIN_ACCESS_DENIED`.
+8. With the console signed out, call the JSON endpoint:
 
 ```powershell
 curl.exe -s -i http://127.0.0.1:8080/api/admin/security

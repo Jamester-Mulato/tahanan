@@ -21,7 +21,12 @@ from docx.oxml.ns import qn
 from docx.shared import Cm, Pt, RGBColor
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "docs" / "submission" / "IT107_Tahanan_Final_Project_Documentation.docx"
+OUT = (
+    ROOT
+    / "docs"
+    / "submission"
+    / "IT_107 Mulato (Final Activity - Documentation).docx"
+)
 
 GREEN = RGBColor(0x1F, 0x5C, 0x3A)
 GREY = RGBColor(0x5A, 0x5A, 0x5A)
@@ -365,7 +370,7 @@ add_table(
         ["4 Registration", "lib/screens/register_screen.dart; backend/src/security/registration.ts"],
         ["5\u201311 Authentication, OTP, recovery", "backend/src/routes/auth.routes.ts; backend/src/services/"],
         ["12 Protections P1\u2013P13", "backend/src (services, middleware, security); section 3"],
-        ["13 Dashboard", "lib/screens/admin/security_dashboard.dart; backend/src/routes/admin.routes.ts"],
+        ["13 Dashboard", "backend/public/admin.html (served at /admin); backend/src/routes/admin.routes.ts"],
         ["14 Monitoring script", "backend/scripts/monitor.ts"],
         ["15 Project structure", "Flutter app root; backend/ (API, sql/, scripts/)"],
         ["16 Submission", "This document, the SQL dump, and the Git repository"],
@@ -400,7 +405,7 @@ add_table(
         ["PHPMailer over SMTP", "Nodemailer over Gmail SMTP (App Password), Brevo HTTPS in production"],
         ["config.php outside the web root", "backend/.env outside the served tree; backend/.env.example committed with fake values"],
         ["scripts/monitor.php", "backend/scripts/monitor.ts, run with npx tsx (CLI only)"],
-        ["css/ and js/ folders", "Flutter theme and widgets; no inline styles or inline scripts"],
+        ["css/ and js/ folders", "Flutter theme and widgets for the tenant app; the admin console is one self-contained page at backend/public/admin.html with its own style and script"],
     ],
     widths=[5.4, 11.1],
 )
@@ -625,10 +630,12 @@ decisions = [
      "(users.id_number UNIQUE), and a duplicate is refused with \u201cThis ID Number is already registered.\u201d "
      "This is the only intentional deviation from the letter of the handout."),
     ("10. Idle timeout enforced twice.",
-     "requireAuth compares users.last_activity_at with IDLE_TIMEOUT_SECONDS=360 and returns 401 SESSION_IDLE. "
-     "The Flutter IdleSessionGuard warns one minute before the deadline and signs out at six minutes, calling "
-     "the API so the token is dead even if the app is closed. The client timer is a courtesy; the server "
-     "deadline is the enforcement."),
+     "requireAuth compares users.last_activity_at with the session policy and returns 401 SESSION_IDLE. The "
+     "policy defaults to 360 seconds (six minutes) from IDLE_TIMEOUT_SECONDS, is stored in app_settings and can "
+     "be changed from the admin console; the Flutter IdleSessionGuard reads the same values, warns for the last "
+     "minute and signs out at the deadline, calling the API so the token is dead even if the app is closed. The "
+     "client timer is a courtesy; the server deadline is the enforcement. Administrators are deliberately exempt "
+     "on the server so a long console session cannot lock the only operator out of the control surface."),
     ("11. Scheduling the monitoring script.",
      "On Windows: Task Scheduler \u2192 Create Task \u2192 Trigger Daily, repeat every 15 minutes \u2192 Action Start a "
      "program: node.exe, arguments node_modules\\tsx\\dist\\cli.mjs scripts/monitor.ts, working directory the "
@@ -639,11 +646,15 @@ decisions = [
      "read them back. Encryption is reversible and is used only for the Government ID, which must be shown "
      "again to its owner. AES-256-GCM with a random IV and an authentication tag protects both secrecy and "
      "integrity, so a modified ciphertext fails to decrypt instead of returning attacker-chosen data."),
-    ("13. Why the dashboard is a Flutter screen and not a web page.",
-     "The whole system is one Flutter app (Android and web) with an Express API. The dashboard is "
-     "lib/screens/admin/security_dashboard.dart, visible only when the signed-in account has is_admin. It is "
-     "read-only by construction: the API has no write route and the log table rejects updates. Refresh calls "
-     "the same JSON endpoint with log=0 so a 60-second auto-refresh does not flood the log it is displaying."),
+    ("13. Why the admin console is a separate web page, not a screen in the tenant app.",
+     "Security monitoring first shipped as a Flutter screen, then moved to a dedicated page at /admin "
+     "(backend/public/admin.html) so the control surface is not built into the app that tenants carry. The page "
+     "is served by the same Express process but requires an administrator password plus OTP; every call goes "
+     "through requireAuth and requireAdmin. The monitoring view is read-only: GET /api/admin/security has no "
+     "write route and auth_events rejects UPDATE and DELETE. The same console also has a small, explicit set of "
+     "privileged operations (user status, session revocation, account deletion, session policy); each one is "
+     "admin-gated and written to admin_audit with the actor, target, details, IP and time. Refresh calls the "
+     "monitoring endpoint with log=0 so a 60-second auto-refresh does not flood the log it is displaying."),
     ("14. \u201cHiding JavaScript files\u201d and what that really protects.",
      "The Flutter build ships compiled JavaScript that the browser must download, so hiding it is impossible "
      "and pointless. Tahanan instead keeps source files out of the served tree and protects data with "
@@ -687,13 +698,15 @@ add_table(
         ["Privacy consent timestamp", "Personal information", "Proof that consent was given under RA 10173."],
         ["Activity log: event, typed identifier, IP, browser, time", "Personal information", "Security monitoring, lockout and incident investigation."],
         ["One-time codes", "Secret \u2014 scrypt hash, short expiry", "Prove the person controls the e-mail inbox."],
+        ["Admin audit trail: admin account, action, target, details, IP, time", "Personal information", "Accountability for privileged actions and detection of admin-console misuse."],
+        ["Client error reports: message, stack, screen, platform, app version, IP, browser", "Personal information \u2014 diagnostic", "Find and fix crashes; a signed-in report also carries the username."],
     ],
     widths=[5.3, 4.0, 7.2],
     font_size=8,
 )
-body(doc, "Nothing else is collected. There are no analytics, advertising or tracking SDKs. The Government ID "
-          "is the only field that is encrypted rather than hashed, because it is the only one that must be read "
-          "back.", space_after=4)
+body(doc, "Those are the only categories collected. There are no analytics, advertising or tracking SDKs. The "
+          "Government ID is the only field that is encrypted rather than hashed, because it is the only one that "
+          "must be read back.", space_after=4)
 
 h2(doc, "How the data is protected")
 bullet(doc, " Passwords, security answers and OTP codes are one-way scrypt hashes.", bold_lead="Hashing.")
@@ -729,8 +742,9 @@ page_break(doc)
 # --------------------------------------------------------------------------- #
 h1(doc, "6. Error Message Mapping")
 body(doc, "Every validation rule, for the core fields and the system fields, with the exact text the user sees. "
-          "The server is the authority; the Flutter client shows the same strings. No message says only "
-          "\u201cInvalid input\u201d.")
+          "The server is the authority and returns the specific broken rule; the Flutter client mirrors these "
+          "strings, except that its strength meter shows one combined hint where the server has two separate "
+          "password rules (both listed below). No message says only \u201cInvalid input\u201d.")
 
 h2(doc, "Core fields")
 add_table(
@@ -774,7 +788,9 @@ add_table(
         ["Username", "Live availability check", "Username is available. / That username is already taken."],
         ["Password", "Minimum 9", "Password must be at least 9 characters."],
         ["Password", "Maximum 64", "Password must be at most 64 characters."],
-        ["Password", "Uppercase letter and a digit", "Password must include an uppercase letter and a number."],
+        ["Password", "Uppercase letter (server)", "Password must include an uppercase letter."],
+        ["Password", "Digit (server)", "Password must include a number."],
+        ["Password", "Client strength meter, combined hint", "Password must include an uppercase letter and a number."],
         ["Password", "Strength meter", "A weak password cannot be submitted."],
         ["Re-enter Password", "Must match", "Passwords do not match."],
         ["Security answer A / B / C", "2\u201350 letters and spaces", "Answer A must be 2 to 50 characters. / Answer A may contain letters and spaces only."],
@@ -885,10 +901,12 @@ journal = [
      "session exists and resets on real pointer input, while the server\u2019s last_activity_at stays the authority.",
      "Logging can become a denial-of-service against your own dashboard, and client timers are hints, not "
      "enforcement \u2014 the server must always decide."),
-    ("Week 5 \u2014 17\u201325 November 2026", commits_between("2026-11-17", "2026-11-26"),
-     "Final pass: rebuilt the database on a fresh machine, seeded the three demo accounts, re-ran the "
-     "self-test, fixed per-field error clearing on the log-in, register, forgot-password and change-password "
-     "screens, and assembled the submission document, the SQL dump and the demonstration runbook.",
+    ("Week 5 \u2014 17\u201326 November 2026", commits_between("2026-11-17", "2026-11-27"),
+     "Final pass: rebuilt the database on a fresh machine, seeded the three demo accounts, moved security "
+     "monitoring out of the tenant app into the standalone /admin console, added the admin audit trail and "
+     "client-error log, re-ran the self-test, fixed per-field error clearing on the log-in, register, "
+     "forgot-password and change-password screens, and assembled the submission document, the SQL dump and the "
+     "demonstration runbook.",
      "The local database had drifted from the one the dump was taken from, so the documented demo accounts "
      "did not exist locally. Some screens also kept a stale error under a field after it had been corrected.",
      "Wrote scripts/seed-test-accounts.ts as an idempotent seeder and verified it against the documented "
@@ -903,7 +921,7 @@ for title, count, built, stuck, solved, learned in journal:
     body(doc, stuck, bold_lead="Where I got stuck. ")
     body(doc, solved, bold_lead="How I solved it. ")
     body(doc, learned, bold_lead="What I learned about security. ")
-    body(doc, f"{count} (proposal and design only)" if count == 0 else str(count),
+    body(doc, "0 (proposal and design only)" if count == 0 else str(count),
          bold_lead="Commits this week: ")
 
 h2(doc, "Reflection")
@@ -1066,9 +1084,10 @@ steps = [
     ("Forgot and Change Password.", "Username + CAPTCHA, the three seeded questions, the reset code, then "
      "the new password. Try the current password first to show the reuse refusal."),
     ("Run the monitoring script.", "npx tsx scripts/monitor.ts in the terminal; read the summary aloud."),
-    ("Open the dashboard.", "Sign in as tahananadmin, open Security monitoring, show the summary cards, the "
-     "24-hour chart, the top IPs, the flags and the 50-event table with filters. Show that there is no "
-     "edit or delete control."),
+    ("Open the admin console.", "Open /admin in a second window, sign in as tahananadmin with password and OTP, "
+     "and show the summary cards, the 24-hour chart, the top IPs, the flags and the event table with filters. "
+     "Point out that the log table has no edit or delete control; the console\u2019s user actions are separate "
+     "and each one writes an admin_audit row."),
 ]
 for i, (title, text) in enumerate(steps, 1):
     body(doc, text, bold_lead=f"{i}. {title} ")
@@ -1077,11 +1096,11 @@ h2(doc, "Part 2 \u2014 Explain four code sections (6 minutes)")
 body(doc, "Be ready to open these and explain them line by line in your own words:")
 for text in [
     "backend/src/security/registration.ts \u2014 the name rules, the age check and the seeded lengths.",
-    "backend/src/services/auth.service.ts \u2014 authenticatePassword, registerFailedAttempt and lockoutSeconds.",
+    "backend/src/services/sign-in.service.ts \u2014 attemptPasswordSignIn, recordFailedAttempt and signInError.",
     "backend/src/services/login-otp.service.ts \u2014 randomInt, hashed code, expiry, attempts, resend window.",
     "backend/src/security/crypto.ts \u2014 AES-256-GCM encrypt/decrypt and the HMAC lookup.",
     "backend/src/services/throttle.service.ts \u2014 the per-IP window and the persisted block.",
-    "backend/src/routes/admin.routes.ts \u2014 requireAuth, is_admin check, summary queries.",
+    "backend/src/routes/admin.routes.ts and admin-console.routes.ts \u2014 requireAdmin, summary queries, audited actions.",
 ]:
     bullet(doc, " " + text)
 
@@ -1103,7 +1122,7 @@ add_table(
     [
         ["Documentation (.docx)", "This file", "Ready"],
         ["Git repository", "github.com/Jamester-Mulato/tahanan (public)", "Live"],
-        ["SQL dump", "backend/sql/tahanan_dump.sql \u2014 all handout tables with test records", "Ready"],
+        ["SQL dump", "backend/sql/tahanan_dump.sql \u2014 every table, including admin_audit and client_error_logs; the seven security tables each carry at least five test records", "Ready"],
         ["System Proposal (Appendix A)", "Section 2 of this document", "Needs the instructor\u2019s signature"],
         ["Seed table", "Page 1 and section 1", "Ready"],
         ["Threat Model (Appendix B)", "Section 3 \u2014 13 rows, one per protection", "Ready"],
