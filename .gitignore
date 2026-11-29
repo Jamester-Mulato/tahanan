@@ -56,6 +56,22 @@ app.*.map.json
 /it107-secure/
 /backend_parent/
 
+# Local-only artefacts: kept on the working machine, not published.
+# The curated versions live in docs/ and docs/screenshots/.
+/shots/
+/docs/*.png
+/LOCAL_SETUP.md
+/GLOSSARY.md
+/PROJECT_STRUCTURE.txt
+/backend/.metadata
+/backend/analysis_options.yaml
+/backend/pubspec.yaml
+/backend/pubspec.lock
+/backend/assets/
+/backend/lib/
+/backend/web/
+/backend/test/widget_test.dart
+
 
 # Office lock files
 ~\$*

@@ -22,7 +22,7 @@
 
 | Requirement | Where |
 |---|---|
-| Written documentation (.docx) | [`docs/submission/IT_107 Mulato (Final Activity - Documentation).docx`](docs/submission/IT_107%20Mulato%20(Final%20Activity%20-%20Documentation).docx) |
+| Written documentation (.docx) | [`docs/submission/IT_107 Mulato (Final Activity - Documentation).docx`](docs/submission/IT_107%20Mulato%20%28Final%20Activity%20-%20Documentation%29.docx) |
 | System Proposal (Appendix A) | Document section 2 |
 | Seed table (section 2.2) | Document page 1 |
 | Threat Model (Appendix B) | Document section 3 |
