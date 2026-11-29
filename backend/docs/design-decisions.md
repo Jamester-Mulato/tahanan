@@ -84,11 +84,17 @@ nothing ever needs to read them back. Encryption is reversible and is used only
 for the Government ID, which must be shown to its owner and the house owner;
 AES-256-GCM with a random IV and an auth tag protects both secrecy and integrity.
 
-**13. Why the dashboard is a Flutter screen, not a web page.**
-The whole system is one Flutter app (Android + web) with an Express API. The
-dashboard is `lib/screens/admin/security_dashboard.dart`, visible only when the
-signed-in account has `is_admin`. It is read-only by construction: the API has
-no write route and the table rejects updates.
+**13. Why the admin console is a separate web page, not a screen in the tenant app.**
+Monitoring first shipped as a Flutter screen, then moved to a dedicated page at
+`/admin` (`backend/public/admin.html`) so the control surface is not built into
+the app that tenants carry. The page is served by the same Express process but
+requires an administrator password plus OTP; every call passes `requireAuth`
+and `requireAdmin`. The monitoring view is read-only: `GET /api/admin/security`
+has no write route and `auth_events` rejects `UPDATE` and `DELETE`. The console
+also exposes a small, explicit set of privileged actions (user status, session
+revocation, account deletion, session policy, SQL console); each one is
+admin-gated and written to `admin_audit` with the actor, target, details, IP
+and time.
 
 **14. “Hide JavaScript files” and what it really protects.**
 The Flutter build ships compiled JavaScript that the browser must download, so

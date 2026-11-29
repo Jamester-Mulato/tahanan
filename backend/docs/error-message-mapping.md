@@ -36,12 +36,13 @@ message the user sees. The server is the authority; the app shows the same text.
 | Username | live check | Username is available. / That username is already taken. |
 | Password | minimum 9 | Password must be at least 9 characters. |
 | Password | maximum 64 | Password must be at most 64 characters. |
-| Password | uppercase + digit | Password must include an uppercase letter and a number. |
+| Password | uppercase | Password must include an uppercase letter. |
+| Password | digit | Password must include a number. |
 | Password | Weak | A weak password cannot be submitted. |
 | Re-enter Password | must match | Passwords do not match. |
 | Security answer A/B/C | 2–50 letters/spaces | Answer A must be 2 to 50 characters. / Answer A may contain letters and spaces only. |
 | Privacy consent | must be ticked | You must agree to the Privacy Notice to register. |
-| CAPTCHA | required | Complete the Google reCAPTCHA verification. / Enter the CAPTCHA answer. |
+| CAPTCHA | required | Complete the CAPTCHA to continue. / That CAPTCHA answer is wrong or expired. Try a new challenge. |
 
 ## System fields
 
@@ -61,7 +62,7 @@ message the user sees. The server is the authority; the app shows the same text.
 | Wrong username or password | Invalid username or password. |
 | Account locked | Too many attempts. Try again in N seconds. |
 | IP blocked | Too many failed attempts. Try again in N seconds. |
-| Wrong OTP | That code is wrong. N tries left. |
+| Wrong OTP | That code is invalid or expired. Request a new one. |
 | 3 wrong OTPs | Too many wrong codes. Request a new one. |
 | Expired OTP | That code has expired. Request a new one. |
 | Already-used OTP | That code was already used. Request a new one. |
@@ -70,7 +71,7 @@ message the user sees. The server is the authority; the app shows the same text.
 | Wrong security answer | One of those details is incorrect. |
 | Answers do not match | Answers do not match. |
 | Change Password mismatch | Mismatch Password |
-| Current password wrong | Current password is incorrect. |
+| Current password wrong | The current password is incorrect. |
 | Password reuse | You cannot reuse a recent password. |
 | Change Password success | Successfully Change Password |
 | Dashboard denial | Access denied. |

@@ -108,7 +108,7 @@ Full worksheet: `docs/threat-model.md`.
 - **Back button:** disabling it is cosmetic; the server checks the JWT on every request, so history cannot reveal data.
 - **Idle timeout:** enforced twice — `users.last_activity_at` in `requireAuth` (401 `SESSION_IDLE`) and `IdleSessionGuard` in the app (warning at 5 min, sign-out at 6 min).
 - **Log protection:** the app’s database role never updates or deletes `auth_events`; a trigger rejects both.
-- **Admin dashboard:** Flutter screen `lib/screens/admin/security_dashboard.dart` reading `GET /api/admin/security`; admin-only tile in More.
+- **Admin dashboard:** standalone page `backend/public/admin.html` served at `/admin`, reading `GET /api/admin/security`; admins sign in with password + OTP and every console action is written to `admin_audit`.
 - **CSRF:** the app authenticates with a bearer JWT, never a cookie, so a foreign page cannot ride a session. The server still refuses cross-origin state changes and logs `CSRF_REJECTED`.
 - **Scheduling the monitor:** `npm run monitor` (or `npx tsx scripts/monitor.ts`) every 15 minutes from Windows Task Scheduler; run by hand in the demo.
 - **Hashing vs encryption:** hashes are one-way (passwords, answers, OTPs); AES-256-GCM is reversible and is used only for the Government ID.
@@ -135,7 +135,7 @@ The full table is `docs/error-message-mapping.md`. Key rows:
 | duplicate | ID Number | This ID Number is already registered. |
 | duplicate | Email | This email is already registered. |
 | duplicate | Username | That username is already taken. |
-| weak | Password | Password must include an uppercase letter and a number. |
+| weak | Password | Password must include an uppercase letter. / Password must include a number. |
 | mismatch | Re-enter Password | Passwords do not match. |
 | reuse | Change Password | You cannot reuse a recent password. |
 | wrong code | OTP | That code is invalid or expired. Request a new one. |
@@ -183,7 +183,7 @@ Manual evidence (12–16 Nov 2026):
 
 | Deliverable | Location |
 |---|---|
-| Git repository | app repo |
+| Git repository | github.com/Jamester-Mulato/tahanan |
 | SQL dump | `backend/sql/tahanan_dump.sql` |
 | Seed table | section 1 / `docs/seed-table.md` |
 | Threat model | `docs/threat-model.md` |
@@ -196,14 +196,12 @@ Manual evidence (12–16 Nov 2026):
 
 ## 11. Development journal
 
-`docs/development-journal.md` — one entry per week, honest about what was
-rebuilt after the handout was released.
+Appendix C in the submitted documentation (`docs/submission/`) — one entry per
+week. `backend/docs/development-journal.md` keeps the earlier working notes.
 
 ## 12. Known process gaps (cannot be closed by code)
 
-1. **Git history:** the repository is not initialised here (`Is directory a git
-   repo: no`). 30 commits across four weeks must be created by the student.
-2. **Signature:** the System Proposal needs the instructor's signature and date.
-3. **Live demo:** the on-the-spot requirement and the 6+6+8 minute demo are
+1. **Signature:** the System Proposal needs the instructor's signature and date.
+2. **Live demo:** the on-the-spot requirement and the 6+6+8 minute demo are
    performed by the student.
-4. **Proposal approval:** first-come-first-served approval happened offline.
+3. **Proposal approval:** first-come-first-served approval happened offline.
