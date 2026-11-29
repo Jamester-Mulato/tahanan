@@ -45,7 +45,7 @@ trusted.
 
 | Area | What is implemented |
 |---|---|
-| Registration | 17 core fields, seeded lengths, Title Case name rules, age check, consent timestamp |
+| Registration | Full core field set, seeded lengths, Title Case name rules, age check, consent timestamp |
 | Identity | Username + password, Google sign-in, email OTP as the second factor |
 | Recovery | Three seeded security questions, reset OTP, single-use reset grant |
 | Passwords | scrypt hashing, strength meter, last 3 passwords refused |
