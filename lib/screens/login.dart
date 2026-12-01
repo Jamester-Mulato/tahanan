@@ -56,6 +56,12 @@ class _LoginScreenState extends State<LoginScreen> {
 
   int _failedAttempts = 0;
   int _lockSeconds = 0;
+
+  /// Position inside the current three-attempt cycle: 1, 2 or 3.
+  int get _attemptInCycle {
+    if (_failedAttempts <= 0) return 0;
+    return ((_failedAttempts - 1) % 3) + 1;
+  }
   int _lockTotal = 0;
   Timer? _lockTicker;
 
@@ -293,17 +299,12 @@ class _LoginScreenState extends State<LoginScreen> {
           _failedAttempts = serverAttempts;
         } else if (error.status == 401) {
           _failedAttempts++;
+        } else if (error.status == 423 && _failedAttempts % 3 != 0) {
+          // The lock response does not carry the count, but a lock can only
+          // happen on the third failure of the cycle.
+          _failedAttempts = ((_failedAttempts ~/ 3) + 1) * 3;
         }
-        final attemptInCycle =
-            _failedAttempts <= 0 ? 1 : ((_failedAttempts - 1) % 3) + 1;
-        if (error.status == 423 || error.status == 429) {
-          _formError =
-              'Too many failed attempts ($attemptInCycle of 3). ${error.message}';
-        } else {
-          _formError =
-              '${error.message} Attempt $attemptInCycle of 3 — the account '
-              'locks temporarily after 3 failed attempts.';
-        }
+        _formError = error.message;
         if (error.status == 400) {
           _recaptchaToken = null;
           _captchaError = error.message;
@@ -501,6 +502,10 @@ class _LoginScreenState extends State<LoginScreen> {
               ),
             ),
           ),
+          if (!locked && _failedAttempts > 0) ...[
+            const SizedBox(height: 12),
+            _attemptCounter(),
+          ],
           const SizedBox(height: 14),
           if (locked)
             _lockCard()
@@ -684,6 +689,74 @@ class _LoginScreenState extends State<LoginScreen> {
     );
   }
 
+  Widget _attemptCounter() {
+    final attempt = _attemptInCycle;
+    final atLimit = attempt >= 3;
+    final color = atLimit ? AppColors.danger : AppColors.warning;
+    final background = atLimit ? AppColors.dangerBg : AppColors.warningBg;
+
+    return Semantics(
+      liveRegion: true,
+      label: 'Failed attempt $attempt of 3',
+      child: Container(
+        key: const ValueKey('login-attempt-counter'),
+        padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
+        decoration: BoxDecoration(
+          color: background.withValues(alpha: 0.7),
+          borderRadius: AppRadius.rMd,
+          border: Border.all(color: color.withValues(alpha: 0.28)),
+        ),
+        child: Row(
+          children: [
+            Icon(
+              atLimit ? Icons.gpp_bad_outlined : Icons.gpp_maybe_outlined,
+              size: 18,
+              color: color,
+            ),
+            const SizedBox(width: 8),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'Failed attempt $attempt of 3',
+                    style: AppType.caption.copyWith(
+                      color: color,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                  const SizedBox(height: 1),
+                  Text(
+                    'The account locks for a few seconds after 3 failures.',
+                    style: AppType.caption.copyWith(
+                      color: AppColors.muted,
+                      fontSize: 11,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(width: 10),
+            Row(
+              children: List.generate(3, (index) {
+                final filled = index < attempt;
+                return Container(
+                  width: 14,
+                  height: 6,
+                  margin: EdgeInsets.only(left: index == 0 ? 0 : 4),
+                  decoration: BoxDecoration(
+                    color: filled ? color : color.withValues(alpha: 0.18),
+                    borderRadius: BorderRadius.circular(999),
+                  ),
+                );
+              }),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
   Widget _lockCard() {
     final total = _lockTotal == 0 ? 1 : _lockTotal;
     final progress = 1 - (_lockSeconds / total).clamp(0.0, 1.0);
@@ -721,8 +794,8 @@ class _LoginScreenState extends State<LoginScreen> {
                 ),
                 const SizedBox(height: 2),
                 Text(
-                  'Too many failed attempts. Log in and Sign up are disabled '
-                  'until the countdown ends.',
+                  'Too many failed attempts (3 of 3). Log in and Sign up are '
+                  'disabled until the countdown ends.',
                   style: AppType.caption.copyWith(
                     color: AppColors.danger.withValues(alpha: 0.9),
                   ),
