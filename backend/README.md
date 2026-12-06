@@ -28,7 +28,7 @@ Health check: `GET http://127.0.0.1:8080/health`
 | `npm start` | Run the compiled build |
 | `npm run check` | Type check only |
 | `npm test` | Build and run the Node test suites |
-| `npx tsx scripts/verify-handout.ts` | Admin gate, idle timeout, CSRF, headers |
+| `npx tsx scripts/verify-security-controls.ts` | Admin gate, idle timeout, CSRF, headers |
 
 ## Environment
 
@@ -58,7 +58,7 @@ At boot the API creates the database when `DB_AUTO_CREATE=true`, installs
 applies the ordered manifest (`008` → `011`). A checksum mismatch stops the boot
 with `DATABASE_SCHEMA_MISMATCH`; it never overwrites a drifted database.
 
-`sql/tahanan_dump.sql` is a clean demo snapshot for submission, not a schema
+`sql/tahanan_dump.sql` is a clean demo snapshot, not a schema
 source. The schema pipeline is documented in [`sql/README.md`](sql/README.md).
 
 ## Domain model
@@ -121,9 +121,9 @@ Full request/response details: [`docs/API.md`](docs/API.md).
 |---|---|
 | `seed-test-accounts.ts` | One admin + two users, idempotent |
 | `seed-demo-evidence.ts` | Activity, blocks, history and flags for a fresh demo DB |
-| `seed-submission-extras.ts` | Extra users, OTPs, admin audit and client-error rows for the dump |
+| `seed-demo-extras.ts` | Extra users, OTPs, admin audit and client-error rows for the dump |
 | `monitor.ts` | Four-pattern report; writes `security_flags` |
-| `verify-handout.ts` | Automated admin/CSRF/idle/header checks |
+| `verify-security-controls.ts` | Automated admin/CSRF/idle/header checks |
 | `demo-attacks.ts` | Live attack pack for the demo |
 | `demo-lockout.ts` | Server-side lockout proof |
 
@@ -145,7 +145,7 @@ sign-in outcome contract.
 | [`docs/deployment-render-neon.md`](docs/deployment-render-neon.md) | Render + Neon |
 | [`docs/remote-access.md`](docs/remote-access.md) | Tailscale access |
 | [`docs/threat-model.md`](docs/threat-model.md) | Protection-by-protection worksheet |
-| [`docs/design-decisions.md`](docs/design-decisions.md) | Every "Your call" choice |
+| [`docs/design-decisions.md`](docs/design-decisions.md) | Key design decisions |
 | [`docs/error-message-mapping.md`](docs/error-message-mapping.md) | Exact messages |
 | [`docs/privacy-note.md`](docs/privacy-note.md) | RA 10173 classification |
 | [`../docs/README.md`](../docs/README.md) | Everything, indexed |

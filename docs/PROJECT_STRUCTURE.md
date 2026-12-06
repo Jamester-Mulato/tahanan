@@ -8,46 +8,43 @@ TypeScript/Express API backed by PostgreSQL.
 ```text
 .
 ├── lib/                      Flutter app
-│   ├── core/                 Colours, theme, motion, server config
+│   ├── core/                 colours, theme, motion, server config
 │   ├── models/               API models
-│   ├── routing/              Page transitions
-│   ├── screens/              Sign-in, registration, owner and tenant screens
+│   ├── routing/              page transitions
+│   ├── screens/              sign-in, registration, owner and tenant screens
 │   ├── services/             API client, token store, error reporter
-│   ├── state/                App and session state
-│   ├── widgets/              Shared UI, fields, dialogs, idle guard
-│   └── main.dart             Entry point
+│   ├── state/                app and session state
+│   ├── widgets/              shared UI, fields, dialogs, idle guard
+│   └── main.dart             entry point
 ├── android/                  Android host project
 ├── web/                      Web host project
-├── assets/                   Logo and Lottie animations
+├── assets/                   logo and Lottie animations
 ├── test/                     Flutter widget tests
 ├── backend/
 │   ├── src/
-│   │   ├── config/           Environment and database pool
-│   │   ├── middleware/       Auth, CSRF, admin gate, errors
+│   │   ├── config/           environment and database pool
+│   │   ├── middleware/       auth, CSRF, admin gate, errors
 │   │   ├── routes/           HTTP routes
-│   │   ├── security/         Registration rules, crypto, questions
-│   │   ├── services/         Domain logic (sign-in, OTP, reset, tenants)
-│   │   ├── utils/            Password hashing, DB bootstrap, helpers
+│   │   ├── security/         registration rules, crypto, questions
+│   │   ├── services/         domain logic (sign-in, OTP, reset, tenants)
+│   │   ├── utils/            password hashing, DB bootstrap, helpers
 │   │   └── server.ts         API entry point
-│   ├── sql/                  Schema, ordered migrations, submission dump
-│   ├── scripts/              Seeders, monitor, verification, demo attacks
-│   ├── public/admin.html     Admin console at /admin
-│   ├── docs/                 Backend reference documentation
+│   ├── sql/                  schema, ordered migrations, demo snapshot
+│   ├── scripts/              seeders, monitor, verification, demo attacks
+│   ├── public/admin.html     admin console at /admin
+│   ├── docs/                 backend reference documentation
 │   ├── test/                 Node test runner suites
 │   └── package.json
 ├── docs/
-│   ├── README.md             Documentation index
-│   ├── LOCAL_SETUP.md        Full local setup
-│   ├── DEMO_FLOW.md          Live demonstration script
-│   ├── GLOSSARY.md           Domain and design terms
-│   ├── PROJECT_STRUCTURE.md  This file
-│   ├── screenshots/          Curated app screenshots
-│   ├── submission/           Graded Word documents
+│   ├── README.md             documentation index
+│   ├── LOCAL_SETUP.md        full local setup
+│   ├── DEMO_FLOW.md          product walkthrough
+│   ├── GLOSSARY.md           domain and design terms
+│   ├── PROJECT_STRUCTURE.md  this file
+│   ├── screenshots/          curated app screenshots
 │   ├── app-login-alignment.md
-│   ├── ui_reference_prompt.md
-│   └── build_*.py            Word document generators
-├── README.md                 Project landing page
-├── SUBMISSION.md             IT 107 deliverable checklist
+│   └── ui_reference_prompt.md
+├── README.md                 project landing page
 ├── render.yaml               Render blueprint
 └── pubspec.yaml              Flutter dependencies
 ```
@@ -56,13 +53,13 @@ TypeScript/Express API backed by PostgreSQL.
 
 ```text
 Flutter app (Android / web)
-        │  JSON over HTTP(S), bearer JWT
+        │ JSON over HTTP(S), bearer JWT
         ▼
-Express API  ──►  PostgreSQL
+Express API  ───►  PostgreSQL
         │
         └──►  SMTP / Brevo  (OTP and security alerts)
 
-Browser ──► /admin ──► same API (admin-only routes)
+Browser ───► /admin ───► same API (admin-only routes)
 ```
 
 The API owns every rule. The Flutter client mirrors messages and validates
@@ -96,7 +93,6 @@ These exist on a development machine but are intentionally not published:
 | `shots/` | Debug screenshots and widget-test logs |
 | `docs/*.png` | UI iteration captures; only `docs/screenshots/` is curated |
 | `backend/lib/`, `backend/pubspec.*`, `backend/web/`, `backend/assets/` | Leftover Flutter template, unused by the API |
-| `LOCAL_SETUP.md`, `GLOSSARY.md` at the root | Superseded by the copies in `docs/` |
 | `PROJECT_STRUCTURE.txt` | Superseded by this file |
 | `.env`, `build/`, `.dart_tool/`, `*.log` | Secrets and build output |
 

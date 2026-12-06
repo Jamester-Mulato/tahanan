@@ -49,7 +49,7 @@ route. Retention is handled by an administrator with a separate maintenance
 account, outside the app.
 
 **8. CSRF with a token API.**
-The handout expects a per-form CSRF token because PHP sessions ride cookies.
+The security requirements expects a per-form CSRF token because PHP sessions ride cookies.
 Tahanan authenticates with a bearer JWT that lives in memory and the device
 keystore, so a foreign page cannot attach it. To keep the protection explicit
 and testable, `csrfGuard` refuses any state-changing request whose browser
@@ -58,12 +58,12 @@ and testable, `csrfGuard` refuses any state-changing request whose browser
 the token itself.
 
 **9. ID Number as primary key.**
-The handout wants the ID Number to be the primary key. Tahanan's tables already
+The security requirements wants the ID Number to be the primary key. Tahanan's tables already
 use UUID primary keys so that rooms, tenants, payments and logs can reference a
 user safely, and a visible ID Number can be corrected without cascading. The ID
 Number is therefore a **unique identity field** (`users.id_number UNIQUE`), and
 a duplicate is refused with “This ID Number is already registered.” This is the
-only intentional deviation from the letter of the handout.
+only intentional deviation from the letter of the security requirements.
 
 **10. Idle timeout, twice.**
 `requireAuth` compares `users.last_activity_at` with `IDLE_TIMEOUT_SECONDS=360`

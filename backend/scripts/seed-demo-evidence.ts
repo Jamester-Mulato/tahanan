@@ -1,6 +1,6 @@
 /**
  * Adds repeatable TEST RECORDS to the local database so the submission SQL dump
- * demonstrates every handout table and the dashboard has something to show.
+ * demonstrates every security requirements table and the dashboard has something to show.
  *
  * This is seed data for a school demo, not a real attack log. Every row it
  * creates is marked with details.source = "demo-seed" and uses the reserved
@@ -87,7 +87,7 @@ async function main() {
     for (let n = 0; n < 2; n++) {
       await event({
         type: "LOGIN_FAILED",
-        email: "jamestermulato+h2372@gmail.com",
+        email: "tenant@tahanan.local",
         usernameTyped: "hand2372",
         userId: hand2372,
         ip,
@@ -102,7 +102,7 @@ async function main() {
   for (let i = 0; i < 6; i++) {
     await event({
       type: "OTP_FAILED",
-      email: "jamestermulato+h2372@gmail.com",
+      email: "tenant@tahanan.local",
       usernameTyped: "hand2372",
       userId: hand2372,
       ip: TEST_NET[2],
@@ -119,14 +119,14 @@ async function main() {
              '{"source":"demo-seed","note":"off-hours sample"}'::jsonb,
              (date_trunc('day', now() AT TIME ZONE 'Asia/Manila') + interval '2 hours 15 minutes')
                AT TIME ZONE 'Asia/Manila')`,
-    [devicetest, "jamestermulato+device@gmail.com", TEST_NET[3], UA.mobile]
+    [devicetest, "owner@tahanan.local", TEST_NET[3], UA.mobile]
   );
 
   // 5. A few normal events so the 24-hour chart is not empty.
   for (let i = 0; i < 6; i++) {
     await event({
       type: "LOGIN_SUCCESS",
-      email: "jamestermulato+device@gmail.com",
+      email: "owner@tahanan.local",
       usernameTyped: "devicetest",
       userId: devicetest,
       ip: TEST_NET[3],
@@ -135,7 +135,7 @@ async function main() {
       minutesAgo: 120 + i * 95
     });
   }
-  await event({ type: "ADMIN_VIEWED_DASHBOARD", userId: admin, email: "jamestermulato+admin@gmail.com", ip: TEST_NET[4], ua: UA.browser, minutesAgo: 5 });
+  await event({ type: "ADMIN_VIEWED_DASHBOARD", userId: admin, email: "admin@tahanan.local", ip: TEST_NET[4], ua: UA.browser, minutesAgo: 5 });
 
   // 6. IP blocks, including one that is active right now.
   const blocks: Array<[string, number, string]> = [

@@ -135,7 +135,7 @@ class RollingStat extends StatelessWidget {
   final TextStyle? valueStyle;
   final CrossAxisAlignment alignment;
 
-  RollingStat({
+  const RollingStat({
     super.key,
     required this.value,
     required this.label,

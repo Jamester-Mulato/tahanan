@@ -668,7 +668,7 @@ class TIconSquare extends StatelessWidget {
   /// flat while bordered variants share one language with [IconTile].
   final Color? borderColor;
 
-  TIconSquare({
+  const TIconSquare({
     super.key,
     required this.icon,
     this.size = AppColors.tileMd,
@@ -1054,7 +1054,7 @@ class TProgress extends StatelessWidget {
   final Color track;
   final bool animate;
 
-  TProgress({
+  const TProgress({
     super.key,
     required this.value,
     this.height = 8,

@@ -1,7 +1,7 @@
 /**
- * Live attack pack for the IT 107 demo.
+ * Live attack pack for the Tahanan demo.
  *
- * Runs the handout's attacker checks against a running local API and prints a
+ * Runs the security requirements's attacker checks against a running local API and prints a
  * PASS/FAIL line for each. It only uses public endpoints, exactly like an
  * attacker would.
  *
@@ -76,7 +76,7 @@ async function login(username: string, password: string, ip?: string) {
 }
 
 async function main() {
-  console.log(`\nIT 107 attack pack — ${BASE}\n`);
+  console.log(`\nTahanan attack pack — ${BASE}\n`);
 
   // P1 — SQL injection in the username field.
   {

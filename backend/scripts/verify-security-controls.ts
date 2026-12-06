@@ -1,6 +1,6 @@
 /**
- * Local verification for the handout security requirements.
- * Run with: npx tsx scripts/verify-handout.ts
+ * Local verification for the security requirements security requirements.
+ * Run with: npx tsx scripts/verify-security-controls.ts
  * Safe to run repeatedly: it only reads data and restores anything it changes.
  */
 import { query, pool } from "../src/config/db";
@@ -198,7 +198,7 @@ async function main() {
     `status ${forged.status}`
   );
 
-  // 9. Seed values the handout derives from 241-00315 (D1 = 1, D2 = 5)
+  // 9. Seed values the security requirements derives from DEMO (D1 = 1, D2 = 5)
   const seed = [
     ["username min 7", "7"],
     ["username max 16", "16"],

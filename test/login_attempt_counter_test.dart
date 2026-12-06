@@ -68,7 +68,7 @@ void main() {
 
     final fields = find.byType(TextField);
     await tester.enterText(fields.at(0), 'devicetest');
-    await tester.enterText(fields.at(1), 'AppTest2026');
+    await tester.enterText(fields.at(1), 'DemoPass2026');
     await tester.enterText(fields.at(2), '4');
 
     final button = find.byType(SheenButton);

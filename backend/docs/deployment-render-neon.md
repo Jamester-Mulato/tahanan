@@ -94,7 +94,7 @@ If you prefer a manual Web Service instead of the Blueprint:
 | `RECAPTCHA_SECRET_KEY`  | Google reCAPTCHA v2 secret key                                        |
 | `BREVO_API_KEY`         | Brevo HTTPS API key (required on Render's free plan — see below)      |
 | `SMTP_*`                | Gmail address + **app password** (local or paid hosts only)            |
-| `IDLE_TIMEOUT_SECONDS`  | `360` (defaults match the handout)                                    |
+| `IDLE_TIMEOUT_SECONDS`  | `360` (defaults match the security requirements)                                    |
 
 Generate the two secrets locally:
 
@@ -120,7 +120,7 @@ therefore sends through **Brevo's HTTPS API** whenever `BREVO_API_KEY` is set:
 
 1. Create a free account at <https://app.brevo.com> (300 emails/day).
 2. **Senders & Domains** → add and verify the sender address. It must be the
-   email inside `SMTP_FROM`, e.g. `jamestermulato@gmail.com`.
+   email inside `SMTP_FROM`, e.g. `demo@tahanan.local`.
 3. **SMTP & API → API Keys** → create a key (`xkeysib-...`).
 4. Add it on Render as `BREVO_API_KEY` and redeploy.
 
@@ -135,14 +135,14 @@ Open **Logs** on Render. A healthy first boot shows:
 
 ```
 [DB] schema installed
-[DB] handout baseline ensured
+[DB] security requirements baseline ensured
 Tahanan API running at http://localhost:10000
 ```
 
 Later boots show `[DB] schema verified: MATCH` followed by
-`[DB] handout baseline ensured`. `001_schema.sql` is the original base schema;
-`008_baseline_handout.sql` is re-run on every boot and is idempotent, so both a
-brand-new Neon database and an upgraded local one end up with the same tables
+`[DB] security requirements baseline ensured`. `001_schema.sql` is the original base schema;
+`008_baseline_security requirements.sql` is re-run on every boot and is idempotent, so both a
+brand-new Neon database and an up local one end up with the same tables
 and columns. Restarts and redeploys keep the data.
 
 Smoke test from your machine:

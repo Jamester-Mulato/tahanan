@@ -1,4 +1,4 @@
-# App log-in aligned with the IT 107 handout
+# App login alignment
 
 The Flutter app and the portal now use the same authentication shape.
 
@@ -15,7 +15,7 @@ The Flutter app and the portal now use the same authentication shape.
 
 - `sql/004_login_otp.sql` adds `users.username` (unique, case-insensitive) and
   `login_otps` (hashed code, expiry, attempts, used, resend count).
-- `src/services/login-otp.service.ts` implements the handout's OTP rules.
+- `src/services/login-otp.service.ts` implements the security requirements's OTP rules.
 - `POST /api/auth/login` now verifies username + password + CAPTCHA and returns
   `{ otpRequired, challengeId, maskedEmail, expiresIn, resendIn }` — **no tokens**.
 - `POST /api/auth/login/verify-otp` verifies the code and only then issues tokens.
@@ -24,8 +24,8 @@ The Flutter app and the portal now use the same authentication shape.
 - Registration now requires a username (7–16 characters, starts with a letter,
   letters and digits only) and rejects duplicates with `USERNAME_TAKEN`.
 
-Existing accounts were backfilled: `jamestermulato`, `jamester`,
-`joritomulato`; all other accounts received unique placeholders.
+Existing accounts were backfilled with usernames; any account without one
+received a unique placeholder.
 
 ## App changes
 
@@ -40,4 +40,4 @@ Existing accounts were backfilled: `jamestermulato`, `jamester`,
 
 - Registration in the app still signs the user in immediately instead of
   requiring an email code first. The portal does require verification, which is
-  what the handout grades.
+  what the security requirements grades.

@@ -1,13 +1,13 @@
 -- 004_login_otp.sql
--- Adds the handout's second factor to the Tahanan app backend:
+-- Adds the security requirements's second factor to the Tahanan app backend:
 --   * a unique username per account (the app now signs in by username)
 --   * a login_otps table for 6-digit email codes (5 min, 3 tries, single use)
 
 ALTER TABLE users ADD COLUMN IF NOT EXISTS username TEXT;
 
 -- Readable usernames for the three real password accounts.
-UPDATE users SET username = 'jamestermulato'
- WHERE lower(email) = 'jamestermulato@gmail.com' AND username IS NULL;
+UPDATE users SET username = 'demo-admin'
+ WHERE lower(email) = 'demo@tahanan.local' AND username IS NULL;
 UPDATE users SET username = 'jamester'
  WHERE lower(email) = 'jamester.mulato@csucc.edu.ph' AND username IS NULL;
 UPDATE users SET username = 'joritomulato'

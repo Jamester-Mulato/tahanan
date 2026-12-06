@@ -144,7 +144,7 @@ class LivePulseDot extends StatefulWidget {
   final Color color;
   final double size;
 
-  LivePulseDot({
+  const LivePulseDot({
     super.key,
     this.color = const Color(0xFF0F7A44),
     this.size = 7,

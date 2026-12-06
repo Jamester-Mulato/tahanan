@@ -34,7 +34,7 @@ class LiquidPressButton extends StatefulWidget {
   /// Optional icon shown before [child].
   final IconData? icon;
 
-  LiquidPressButton({
+  const LiquidPressButton({
     super.key,
     required this.onPressed,
     required this.child,
@@ -260,7 +260,7 @@ class LiquidQuietButton extends StatefulWidget {
   final Color color;
   final double height;
 
-  LiquidQuietButton({
+  const LiquidQuietButton({
     super.key,
     required this.onPressed,
     required this.child,
@@ -333,7 +333,7 @@ class _LiquidQuietButtonState extends State<LiquidQuietButton>
               ],
               DefaultTextStyle.merge(
                 style: TextStyle(
-                  color: widget.color ?? AppColors.text,
+                  color: widget.color,
                   fontSize: 13,
                   fontWeight: FontWeight.w600,
                 ),
@@ -357,7 +357,7 @@ class LiquidIconButton extends StatefulWidget {
   final double size;
   final String? tooltip;
 
-  LiquidIconButton({
+  const LiquidIconButton({
     super.key,
     required this.icon,
     this.onPressed,

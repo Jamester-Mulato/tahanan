@@ -1,5 +1,5 @@
--- 005_handout_core.sql
--- Everything the IT 107 handout requires inside the Tahanan system itself.
+-- 005_security requirements_core.sql
+-- Everything the Tahanan security requirements requires inside the Tahanan system itself.
 
 ALTER TABLE users
   ADD COLUMN IF NOT EXISTS id_number TEXT,
@@ -76,4 +76,4 @@ CREATE TRIGGER auth_events_no_change
 
 -- The student's own account administers the security dashboard.
 UPDATE users SET is_admin = TRUE
- WHERE lower(email) = 'jamestermulato@gmail.com';
+ WHERE lower(email) = 'demo@tahanan.local';

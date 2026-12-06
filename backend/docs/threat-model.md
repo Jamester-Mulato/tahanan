@@ -1,6 +1,6 @@
 # Threat model — Appendix B
 
-One row per protection in handout section 12. C = Confidentiality, I =
+One row per protection in security requirements section 12. C = Confidentiality, I =
 Integrity, A = Availability. “Tested” says exactly how it was checked.
 
 | # | Protection | Threat | Vulnerability | Countermeasure | CIA | How I tested it |
@@ -16,5 +16,5 @@ Integrity, A = Availability. “Tested” says exactly how it was checked.
 | P9 | Activity log | Attacks leave no trace | No audit trail | `auth_events` records event, exact typed identifier, user, IP, user agent, details, time; append-only trigger | I | Every flow above produced its row; `UPDATE`/`DELETE` on the table is rejected by the trigger |
 | P10 | Error handling | Stack trace or SQL text shown to the user | Default Express error page | `errorHandler` returns generic JSON; real stack goes to `backend/logs/error.log` (git-ignored, not served) | C | Forced a server error: user sees “An unexpected server error occurred.” |
 | P11 | Secrets | Database/SMTP/CAPTCHA/encryption keys in the repo | Hard-coded credentials | All secrets in `backend/.env` (git-ignored); `.env` is never served; `ENCRYPTION_KEY` is 32 bytes base64 | C | `git check-ignore backend/.env`; scanned tracked files for keys |
-| P12 | Security headers | Clickjacking, MIME sniffing | No headers | Helmet: `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, plus CSP/HSTS in production | I | `verify-handout.ts` asserts `DENY` and `nosniff` on `/health` |
+| P12 | Security headers | Clickjacking, MIME sniffing | No headers | Helmet: `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, plus CSP/HSTS in production | I | `verify-security-controls.ts` asserts `DENY` and `nosniff` on `/health` |
 | P13 | Encryption at rest | Database dump leaks a government ID | Plain text sensitive field | AES-256-GCM, random 12-byte IV per value, auth tag, HMAC lookup for uniqueness (`security/crypto.ts`) | C | `SELECT government_id_ciphertext` shows base64 ciphertext; decryption only in the owner's API response |

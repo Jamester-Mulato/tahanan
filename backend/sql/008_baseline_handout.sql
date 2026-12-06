@@ -1,9 +1,9 @@
--- 008_baseline_handout.sql
+-- 008_baseline_security requirements.sql
 --
 -- Brings a database created from sql/001_schema.sql (the original base
--- schema) up to the current handout schema. 001 is kept byte-for-byte stable
+-- schema) up to the current security requirements schema. 001 is kept byte-for-byte stable
 -- because existing databases verify its checksum at boot; everything the
--- handout added afterwards lives here instead.
+-- security requirements added afterwards lives here instead.
 --
 -- Every statement is idempotent: running this on an up-to-date database
 -- (including the original development database) changes nothing.
@@ -65,8 +65,8 @@ FROM boarding_houses bh;
 -- ============================================================
 ALTER TABLE users ADD COLUMN IF NOT EXISTS username TEXT;
 
-UPDATE users SET username = 'jamestermulato'
- WHERE lower(email) = 'jamestermulato@gmail.com' AND username IS NULL;
+UPDATE users SET username = 'demo-admin'
+ WHERE lower(email) = 'demo@tahanan.local' AND username IS NULL;
 UPDATE users SET username = 'jamester'
  WHERE lower(email) = 'jamester.mulato@csucc.edu.ph' AND username IS NULL;
 UPDATE users SET username = 'joritomulato'
@@ -96,7 +96,7 @@ CREATE INDEX IF NOT EXISTS idx_login_otps_user
     ON login_otps (user_id, created_at DESC);
 
 -- ============================================================
--- 005_handout_core: registration fields, security answers, flags, IP blocks
+-- 005_security requirements_core: registration fields, security answers, flags, IP blocks
 -- ============================================================
 ALTER TABLE users
   ADD COLUMN IF NOT EXISTS id_number TEXT,
@@ -189,7 +189,7 @@ CREATE TRIGGER auth_events_no_change
     FOR EACH ROW EXECUTE FUNCTION prevent_auth_events_change();
 
 -- ============================================================
--- 006_handout_final: idle session timeout
+-- 006_security requirements_final: idle session timeout
 -- ============================================================
 ALTER TABLE users
   ADD COLUMN IF NOT EXISTS last_activity_at TIMESTAMPTZ;
@@ -209,7 +209,7 @@ CREATE INDEX IF NOT EXISTS idx_auth_events_username_typed
 -- it when the database has no administrator at all, so restarting the server
 -- never silently undoes an operator revoking that privilege.
 UPDATE users SET is_admin = TRUE
- WHERE lower(email) = 'jamestermulato@gmail.com'
+ WHERE lower(email) = 'demo@tahanan.local'
    AND NOT EXISTS (SELECT 1 FROM users WHERE is_admin);
 
 COMMIT;

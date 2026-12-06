@@ -151,7 +151,7 @@ class HomeTag extends StatelessWidget {
   final IconData? icon;
   final bool dot;
 
-  HomeTag({
+  const HomeTag({
     super.key,
     required this.text,
     this.color = const Color(0xFF0F7A44),
@@ -409,7 +409,7 @@ class HomeRing extends StatelessWidget {
   final Color track;
   final List<Color> colors;
 
-  HomeRing({
+  const HomeRing({
     super.key,
     required this.value,
     this.size = 92,
@@ -503,7 +503,7 @@ class HomeSparkline extends StatelessWidget {
   final Color color;
   final bool fill;
 
-  HomeSparkline({
+  const HomeSparkline({
     super.key,
     required this.values,
     this.height = 44,
@@ -607,7 +607,7 @@ class HomeBars extends StatelessWidget {
   final double height;
   final Color color;
 
-  HomeBars({
+  const HomeBars({
     super.key,
     required this.values,
     required this.labels,
@@ -1073,7 +1073,7 @@ class HomeMetric extends StatelessWidget {
   final Color color;
   final VoidCallback? onTap;
 
-  HomeMetric({
+  const HomeMetric({
     super.key,
     required this.icon,
     required this.label,
@@ -1783,7 +1783,7 @@ class HomeQuickAction extends StatelessWidget {
   final VoidCallback? onTap;
   final Color color;
 
-  HomeQuickAction({
+  const HomeQuickAction({
     super.key,
     required this.icon,
     required this.label,

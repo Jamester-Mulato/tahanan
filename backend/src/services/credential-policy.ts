@@ -54,7 +54,7 @@ export interface Lockout {
 }
 
 /**
- * Handout tiers: the 3rd, 6th and every 9th-plus consecutive failure lock the
+ * security requirements tiers: the 3rd, 6th and every 9th-plus consecutive failure lock the
  * account. Any other count returns null and does not interrupt the attempt.
  */
 export function lockoutFor(attempts: number): Lockout | null {

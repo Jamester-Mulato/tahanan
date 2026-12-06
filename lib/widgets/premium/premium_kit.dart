@@ -997,7 +997,7 @@ class Sparkline extends StatelessWidget {
   final Color color;
   final double height;
 
-  Sparkline({
+  const Sparkline({
     super.key,
     required this.values,
     this.color = const Color(0xFF0F7A44),
@@ -1146,7 +1146,7 @@ class ProgressRing extends StatelessWidget {
   final Color color;
   final Widget? child;
 
-  ProgressRing({
+  const ProgressRing({
     super.key,
     required this.value,
     this.size = 88,
@@ -1218,7 +1218,7 @@ class AvatarBubble extends StatelessWidget {
   final bool ring;
   final Color color;
 
-  AvatarBubble({
+  const AvatarBubble({
     super.key,
     required this.initials,
     this.size = 40,
