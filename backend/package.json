@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "description": "Tahanan boarding-house management API",
+  "license": "MIT",
   "type": "commonjs",
   "engines": {
     "node": "22.x"
