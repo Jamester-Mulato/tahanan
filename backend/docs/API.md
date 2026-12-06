@@ -6,7 +6,7 @@ Base URL:
 
 ## Authentication
 
-### Handout flows (password accounts)
+### security requirements flows (password accounts)
 
 | Method | Path | Purpose |
 |---|---|---|

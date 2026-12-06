@@ -39,7 +39,7 @@ async function ensureDatabaseExists() {
  * is re-applied once and re-recorded. Nothing is applied on a plain restart.
  */
 const MANIFEST = [
-  "008_baseline_handout.sql",
+  "008_baseline_security requirements.sql",
   "009_admin_console.sql",
   "010_runtime_settings.sql",
   "011_auth_tables.sql"

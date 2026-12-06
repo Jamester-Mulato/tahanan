@@ -1344,7 +1344,7 @@ class OccupancyRing extends StatelessWidget {
   final Color trackColor;
   final double stroke;
 
-  OccupancyRing({
+  const OccupancyRing({
     super.key,
     required this.value,
     required this.label,
@@ -1475,7 +1475,7 @@ class BedDots extends StatelessWidget {
   final int occupied;
   final Color color;
 
-  BedDots({
+  const BedDots({
     super.key,
     required this.capacity,
     required this.occupied,
@@ -4997,7 +4997,7 @@ class SheetHeader extends StatelessWidget {
   final Widget? trailing;
   final bool showClose;
 
-  SheetHeader({
+  const SheetHeader({
     super.key,
     required this.icon,
     required this.title,

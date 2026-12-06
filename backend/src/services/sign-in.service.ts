@@ -190,7 +190,7 @@ export async function attemptPasswordSignIn(
     }
 
     // The lock has run out, but the failure streak must survive it. The
-    // handout's tiers are cumulative consecutive failures, so resetting the
+    // security requirements's tiers are cumulative consecutive failures, so resetting the
     // counter here would trap every account on tier 1 forever. Only a
     // successful sign-in resets the streak.
     await query("UPDATE users SET locked_until = NULL WHERE id = $1", [

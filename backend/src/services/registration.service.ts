@@ -58,7 +58,7 @@ function isUniqueViolation(error: unknown): boolean {
 }
 
 /**
- * Creates an unverified account with every handout field, the encrypted
+ * Creates an unverified account with every security requirements field, the encrypted
  * Government ID, and the three seeded security answers.
  */
 export async function registerAccount(input: RegistrationInput, req?: Request) {

@@ -22,7 +22,7 @@ function prune(ip: string): number[] {
 /**
  * Seconds still blocked for this IP, or 0. The in-memory map answers instantly;
  * `ip_blocks` is the durable copy so a restart, or a second process, cannot
- * forget a block (protection 5 / handout 12).
+ * forget a block (protection 5 / security requirements 12).
  */
 export async function ipBlockSeconds(ip: string | undefined): Promise<number> {
   if (!ip) return 0;

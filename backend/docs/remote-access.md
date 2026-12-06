@@ -7,7 +7,7 @@ data**, without a cable, port forwarding, or a public URL.
 
 | Item | Value |
 |---|---|
-| Tailnet | `jamestermulato@gmail.com` (`tailaeee27.ts.net`) |
+| Tailnet | `demo@tahanan.local` (`tailaeee27.ts.net`) |
 | Windows machine | `desktop-3qsl3r1` |
 | Tailnet IPv4 | `100.68.121.7` |
 | Public-to-tailnet HTTPS URL | `https://desktop-3qsl3r1.tailaeee27.ts.net` |
@@ -22,7 +22,7 @@ by WireGuard.
 
 1. Install Tailscale on Windows and Android.
 2. Sign **both** devices in to the same personal account
-   (`jamestermulato@gmail.com`). The school tailnet (`csucc.edu.ph`) does not
+   (`demo@tahanan.local`). The school tailnet (`csucc.edu.ph`) does not
    allow `serve` — use the personal one.
 3. On Windows:
 

@@ -1,5 +1,5 @@
 /**
- * IT 107 monitoring script (handout section 14).
+ * Tahanan monitoring script (security requirements section 14).
  * Run: npx tsx scripts/monitor.ts
  */
 import { query, pool } from "../src/config/db";
@@ -112,7 +112,7 @@ async function main() {
   }
 
   const now = new Date().toLocaleString("en-PH", { timeZone: "Asia/Manila" });
-  console.log(`\nIT 107 Monitoring Report  -  ${now} PHT`);
+  console.log(`\nTahanan Monitoring Report  -  ${now} PHT`);
   console.log(`Scanned: ${scanned.rows[0].n} events (last 24 hours)\n`);
   if (findings.length === 0) console.log("No findings.");
   for (const finding of findings) console.log(finding.line);

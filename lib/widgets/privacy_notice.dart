@@ -24,7 +24,7 @@ const String kPrivacyNoticeText =
     'Your rights: under the Data Privacy Act of 2012 (RA 10173) you may ask to '
     'see, correct or erase your data, and you may complain to the National '
     'Privacy Commission (privacy.gov.ph).\n\n'
-    'Contact: the Tahanan administrator at jamestermulato@gmail.com.';
+    'Contact: the Tahanan administrator at demo@tahanan.local.';
 
 Future<void> showPrivacyNotice(BuildContext context) {
   return showDialog<void>(

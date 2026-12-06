@@ -2,7 +2,7 @@
 
 **System:** Tahanan — Boarding House Tenant & Rent System
 **Personal information controller:** the boarding-house owner / system
-administrator (Jamester C. Mulato, jamestermulato@gmail.com).
+administrator (Jamester C. Mulato, demo@tahanan.local).
 **Complaints:** National Privacy Commission — privacy.gov.ph.
 
 ## What is collected, and why each field is needed

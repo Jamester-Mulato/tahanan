@@ -76,7 +76,7 @@ const passwordSchema = z.string().superRefine((value, ctx) => {
   if (problem) ctx.addIssue({ code: z.ZodIssueCode.custom, message: problem });
 });
 
-// Handout 4.9: letters and digits, starts with a letter, 7–16 characters.
+// security requirements 4.9: letters and digits, starts with a letter, 7–16 characters.
 const usernameSchema = z.string().trim().superRefine((value, ctx) => {
   const problem = usernameProblem(value.trim());
   if (problem) ctx.addIssue({ code: z.ZodIssueCode.custom, message: problem });
@@ -262,7 +262,7 @@ authRouter.post(
 );
 
 // ---------------------------------------------------------------
-// LOG-IN — password + CAPTCHA, then a 6-digit email code (handout 8)
+// LOG-IN — password + CAPTCHA, then a 6-digit email code (security requirements 8)
 // ---------------------------------------------------------------
 authRouter.get(
   "/username-available",

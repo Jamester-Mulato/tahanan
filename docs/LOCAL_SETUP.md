@@ -68,7 +68,7 @@ Useful commands:
 | `npm start` | Run the compiled build |
 | `npm run check` | TypeScript check only |
 | `npm test` | Build and run the backend tests |
-| `npx tsx scripts/verify-handout.ts` | Admin access, idle timeout, CSRF, headers |
+| `npx tsx scripts/verify-security-controls.ts` | Admin access, idle timeout, CSRF, headers |
 
 ### Required environment values
 
@@ -109,22 +109,24 @@ Release builds refuse a plain-HTTP API URL; loopback hosts are exempt.
 
 ## 4. Demo accounts
 
-Seed the three documented accounts:
+Seed the three local accounts with a password you choose:
 
 ```powershell
 cd backend
+$env:SEED_DEMO_PASSWORD = "use-a-real-demo-password"
 npx tsx scripts/seed-test-accounts.ts
 ```
 
-| Role | Username | Password | Inbox |
-|---|---|---|---|
-| Admin | `tahananadmin` | `Admin#24100315` | jamestermulato+admin@gmail.com |
-| User 1 | `devicetest` | `AppTest2026` | jamestermulato+device@gmail.com |
-| User 2 | `hand2372` | `Handout#2027` | jamestermulato+h2372@gmail.com |
+| Role | Username | Email |
+|---|---|---|
+| Admin | `tahananadmin` | `admin@tahanan.local` |
+| Owner | `devicetest` | `owner@tahanan.local` |
+| Tenant | `hand2372` | `tenant@tahanan.local` |
 
 Security answers: Q6 `Bahay Kubo`, Q1 `Bantay`, Q3 `Mrs Cruz`.
 
-These are deliberate school-demo credentials; no real deployment uses them.
+No password or personal inbox is committed. For local development the OTP is
+printed to the API console; set `SMTP_*` to send real mail.
 
 ## 5. Admin console
 

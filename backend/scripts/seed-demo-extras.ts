@@ -8,7 +8,7 @@
  *
  * Run (against the submission database):
  *   $env:DATABASE_NAME = 'tahanan_submission'
- *   npx tsx scripts/seed-submission-extras.ts
+ *   npx tsx scripts/seed-demo-extras.ts
  */
 import { query, pool } from "../src/config/db";
 import { hashPassword } from "../src/utils/password";
@@ -22,14 +22,14 @@ const UA = {
 const EXTRA_USERS = [
   {
     username: "tenantdemo1",
-    email: "jamestermulato+tenant1@gmail.com",
+    email: "demo-admin+tenant1@gmail.com",
     displayName: "Tenant Demo One",
     password: "Tenant#2026A",
     idNumber: "2026-0002"
   },
   {
     username: "tenantdemo2",
-    email: "jamestermulato+tenant2@gmail.com",
+    email: "demo-admin+tenant2@gmail.com",
     displayName: "Tenant Demo Two",
     password: "Tenant#2026B",
     idNumber: "2026-0003"

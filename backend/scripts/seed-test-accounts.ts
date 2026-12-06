@@ -1,15 +1,24 @@
 /**
- * Seeds the demo accounts the handout asks for:
+ * Seeds three local demo accounts:
  *   - one admin (created directly in the database, never through registration)
- *   - two normal users with known passwords
+ *   - two normal users
  *
- * Safe to re-run: it updates the documented password for the demo accounts and
- * leaves every other account untouched.
+ * The password comes from SEED_DEMO_PASSWORD; no credential is committed.
+ * Safe to re-run: it updates the demo accounts and leaves every other account
+ * untouched.
  *
- * Run: npx tsx scripts/seed-test-accounts.ts
+ * Run: SEED_DEMO_PASSWORD='your-demo-password' npx tsx scripts/seed-test-accounts.ts
  */
 import { query, pool } from "../src/config/db";
 import { hashPassword, verifyPassword } from "../src/utils/password";
+
+const demoPassword = process.env.SEED_DEMO_PASSWORD;
+if (!demoPassword || demoPassword.length < 9) {
+  console.error(
+    "Set SEED_DEMO_PASSWORD to a password of at least 9 characters before seeding demo accounts."
+  );
+  process.exit(1);
+}
 
 interface DemoAccount {
   username: string;
@@ -23,26 +32,26 @@ interface DemoAccount {
 const ACCOUNTS: DemoAccount[] = [
   {
     username: "tahananadmin",
-    email: "jamestermulato+admin@gmail.com",
+    email: "admin@tahanan.local",
     displayName: "Tahanan Admin",
-    password: "Admin#24100315",
+    password: demoPassword,
     isAdmin: true
   },
   {
     username: "devicetest",
-    email: "jamestermulato+device@gmail.com",
-    displayName: "Device Test",
-    password: "AppTest2026",
+    email: "owner@tahanan.local",
+    displayName: "Demo Owner",
+    password: demoPassword,
     isAdmin: false,
-    idNumber: "2026-0001"
+    idNumber: "DEMO-0001"
   },
   {
     username: "hand2372",
-    email: "jamestermulato+h2372@gmail.com",
-    displayName: "Hand Test",
-    password: "Handout#2027",
+    email: "tenant@tahanan.local",
+    displayName: "Demo Tenant",
+    password: demoPassword,
     isAdmin: false,
-    idNumber: "2027-2372"
+    idNumber: "DEMO-0002"
   }
 ];
 
@@ -115,7 +124,7 @@ async function upsertAccount(account: DemoAccount) {
 }
 
 async function main() {
-  console.log("Demo accounts (handout section 16):\n");
+  console.log("Demo accounts (security requirements section 16):\n");
   for (const account of ACCOUNTS) {
     await upsertAccount(account);
     console.log(

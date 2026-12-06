@@ -1,6 +1,6 @@
 /**
- * Question bank from the handout (section 5).
- * Student 241-00315: D1 = 1, D2 = 5.
+ * Question bank from the security requirements (section 5).
+ * Student DEMO: D1 = 1, D2 = 5.
  *   A = Q[(5 mod 8) + 1] = Q6
  *   B = Q[((5 + 3) mod 8) + 1] = Q1
  *   C = Q[((5 + 5) mod 8) + 1] = Q3

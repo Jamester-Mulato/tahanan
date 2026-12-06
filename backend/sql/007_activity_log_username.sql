@@ -1,5 +1,5 @@
 -- 007_activity_log_username.sql
--- Handout 13.4: the activity log keeps the identifier exactly as typed
+-- security requirements 13.4: the activity log keeps the identifier exactly as typed
 -- ("username_typed"), separate from the resolved account email.
 
 ALTER TABLE auth_events

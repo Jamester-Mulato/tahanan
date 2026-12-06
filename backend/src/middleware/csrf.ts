@@ -8,7 +8,7 @@ import { logAuthEvent } from "../services/auth-events.service";
  * Tahanan never authenticates with a cookie: every protected call carries
  * `Authorization: Bearer <JWT>`. A cross-site form or image therefore cannot
  * ride an ambient session. This guard adds the explicit server-side check the
- * handout asks for: a state-changing request that arrives with a browser
+ * security requirements asks for: a state-changing request that arrives with a browser
  * `Origin` header must come from the app's own origin (or an allowlisted one).
  * Anything else is refused and written to the activity log as CSRF_REJECTED.
  *

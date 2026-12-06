@@ -15,7 +15,7 @@ class IconTile extends StatelessWidget {
   final double iconSize;
   final bool gradient;
 
-  IconTile({
+  const IconTile({
     super.key,
     required this.icon,
     this.color,
